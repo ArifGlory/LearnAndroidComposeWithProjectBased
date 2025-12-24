@@ -20,6 +20,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -33,6 +37,10 @@ import com.gunder.market.ui.theme.MarketTheme
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainTopbar(modifier: Modifier = Modifier) {
+    var name by remember {
+        mutableStateOf("")
+    }
+
     Column(modifier = modifier.padding(16.dp)) {
         Row(
             modifier = Modifier.width(IntrinsicSize.Max),
@@ -43,12 +51,14 @@ fun MainTopbar(modifier: Modifier = Modifier) {
                 modifier = modifier
                     .widthIn(min = 200.dp)
                     .padding(start = 8.dp, end = 8.dp),
-                value = "",
-                onValueChange = {},
+                value = name,
+                onValueChange = { newName ->
+                    name = newName
+                },
                 leadingIcon = {
                     Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
                 },
-                placeholder = { Text(text = "Search here...") }
+                placeholder = { Text(text = "Search dsini...") }
             )
             Icon(
                 imageVector = Icons.Outlined.Email,
